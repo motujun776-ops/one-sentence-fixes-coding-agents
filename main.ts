@@ -50,6 +50,12 @@ if (SENTENCE.includes("\n")) {
   fail("sentence must be a single line");
 }
 
+// Gate: no links — a pasted system-prompt sentence must stand on its own
+// text, not point the agent elsewhere.
+if (/https?:\/\/|www\./i.test(SENTENCE)) {
+  fail("sentence must not contain a link");
+}
+
 mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
 writeFileSync(OUTPUT_PATH, SENTENCE, "utf8");
 console.log(SENTENCE);
